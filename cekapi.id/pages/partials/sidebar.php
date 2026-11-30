@@ -15,9 +15,9 @@ $menu = [
     </nav>
     <div class="nav-bottom">
       <a href="<?= h(base_url('index.php')) ?>#kontak"><?= icon('help', 28) ?><span>Help</span></a>
-      <form method="post" action="<?= h(base_url('logout.php')) ?>">
+      <form id="logoutForm" method="post" action="<?= h(base_url('logout.php')) ?>">
         <?= csrf_field() ?>
-        <button type="submit"><?= icon('logout', 28) ?><span>Logout</span></button>
+        <button type="button" onclick="openLogoutModal()"><?= icon('logout', 28) ?><span>Logout</span></button>
       </form>
     </div>
   </aside>

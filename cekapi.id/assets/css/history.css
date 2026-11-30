@@ -121,8 +121,11 @@ dialog.modal::backdrop{background:rgba(30,0,0,.6)}
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 16px; /* Padding kiri-kanan dilebarkan sedikit agar bentuk bulatnya proporsional */
-  border-radius: 50px; /* Lengkungan sangat bulat */
+  width: 125px !important;      /* Memaksa lebar agar seragam */
+  min-width: 125px !important;  /* Mencegah badge menyusut */
+  box-sizing: border-box;       /* Memastikan padding tidak menambah lebar */
+  padding: 6px 12px;
+  border-radius: 50px;
   font: 600 0.85rem var(--font-head, sans-serif);
   letter-spacing: 0.5px;
   cursor: default;

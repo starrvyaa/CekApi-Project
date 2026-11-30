@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/csrf.php';
 require __DIR__ . '/../includes/icons.php';
@@ -17,6 +17,13 @@ if ($f['from'] !== '') {
 if ($f['to'] !== '') {
     $where[] = 'waktu_rekam <= ?';
     $params[] = $f['to'] . ' 23:59:59';
+}
+if ($f['q'] !== '') {
+    $search = data_sensor_search_clause($f['q']);
+    if ($search['clause'] !== '') {
+        $where[] = $search['clause'];
+        array_push($params, ...$search['params']);
+    }
 }
 
 // --- LOGIKA PAGINATION ---
@@ -85,6 +92,24 @@ include __DIR__ . '/partials/header.php';
 include __DIR__ . '/partials/sidebar.php';
 ?>
 
+<style>
+  .sensor-log-table td span.status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 130px !important;
+    min-width: 130px !important;
+    max-width: 130px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border-radius: 50px !important;
+    box-sizing: border-box !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px !important;
+  }
+</style>
+
 <main class="panel">
   <h1 class="page-title">Riwayat Data Sensor &amp; Aktivitas</h1>
 
@@ -124,7 +149,7 @@ include __DIR__ . '/partials/sidebar.php';
       <tbody>
         <?php if (!$logs): ?>
           <tr>
-            <td class="empty" colspan="7">Belum ada data sensor.</td>
+            <td class="empty" colspan="7"><?= $f['q'] !== '' ? 'Tidak ada data yang cocok dengan pencarian.' : 'Belum ada data sensor.' ?></td>
           </tr>
         <?php else: ?>
           <?php foreach ($logs as $log): ?>
@@ -303,13 +328,15 @@ include __DIR__ . '/partials/sidebar.php';
       }
     }
 
-    // Refresh halaman setiap 10 detik (berhenti jika modal sedang terbuka)
+    // Refresh halaman setiap 10 detik (berhenti jika modal/pencarian sedang terbuka)
     window.setInterval(() => {
       const form = document.getElementById('filterForm');
+      const searchOpen = document.getElementById('searchPopover')?.classList.contains('show');
       if (
         document.visibilityState === 'visible' &&
-        !form.contains(document.activeElement) &&
-        !isModalOpen
+        (!form || !form.contains(document.activeElement)) &&
+        !isModalOpen &&
+        !searchOpen
       ) {
         window.location.reload();
       }

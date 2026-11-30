@@ -36,6 +36,55 @@ include __DIR__ . '/partials/head.php';
 include __DIR__ . '/partials/header.php';
 include __DIR__ . '/partials/sidebar.php';
 ?>
+
+<style>
+  /* Memaksa bentuk kapsul pada kolom Tingkat Bahaya (kolom ke-3) */
+  #incidents td:nth-child(3) > *,
+  #incidents .badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 130px !important;
+    min-width: 130px !important;
+    max-width: 130px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border-radius: 50px !important;
+    box-sizing: border-box !important;
+    font: 700 0.85rem var(--font-head, sans-serif) !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    cursor: default !important;
+    user-select: none !important;
+    white-space: nowrap !important;
+    border: 1px solid transparent !important;
+  }
+
+  /* Menyamakan warna pastel dengan halaman History (menimpa inline style dari JS) */
+  #incidents td:nth-child(3) [style*="2ecc71"],
+  #incidents .aman,
+  #incidents .badge-aman {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    border-color: #bbf7d0 !important;
+  }
+
+  #incidents td:nth-child(3) [style*="f39c12"],
+  #incidents .waspada,
+  #incidents .badge-waspada {
+    background-color: #fef9c3 !important;
+    color: #854d0e !important;
+    border-color: #fde047 !important;
+  }
+
+  #incidents td:nth-child(3) [style*="e74c3c"],
+  #incidents .bahaya,
+  #incidents .badge-bahaya {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    border-color: #fecaca !important;
+  }
+</style>
   <main class="panel">
     <h1 class="page-title">Pusat Pemantauan </h1>
     <span class="conn" id="conn" style="color: #2e7d32;">Menghubungkan sensor (Tunggu...)...</span>

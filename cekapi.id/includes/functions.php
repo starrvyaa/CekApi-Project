@@ -297,3 +297,44 @@ function riwayat_filter(array $get): array
         'to' => $to
     ];
 }
+
+
+/**
+ * Menyusun klausa WHERE SQL dan parameter untuk pencarian pada tabel data_sensor.
+ *
+ * @return array{clause:string, params:array}
+ */
+function data_sensor_search_clause(string $q): array
+{
+    $q = trim($q);
+    if ($q === '') {
+        return ['clause' => '', 'params' => []];
+    }
+
+    $like    = '%' . addcslashes($q, '%_\\') . '%';
+    $numNorm = str_replace(',', '.', $q);
+    $likeNum = '%' . addcslashes($numNorm, '%_\\') . '%';
+
+    $or = [
+        'status_sistem LIKE ?',
+        "DATE_FORMAT(waktu_rekam, '%d-%m-%Y %H:%i:%s') LIKE ?",
+        "DATE_FORMAT(waktu_rekam, '%Y-%m-%d %H:%i:%s') LIKE ?",
+        'CAST(suhu AS CHAR) LIKE ?',
+        'CAST(kelembaban AS CHAR) LIKE ?',
+        'CAST(kadar_asap AS CHAR) LIKE ?',
+        'CAST(kadar_gas AS CHAR) LIKE ?',
+    ];
+    $params = [$like, $like, $like, $likeNum, $likeNum, $likeNum, $likeNum];
+
+    $lower = strtolower($q);
+    if ($lower === 'tidak' || str_contains($lower, 'tidak terdeteksi')) {
+        $or[] = 'status_api = 0';
+    } elseif (str_contains($lower, 'terdeteksi') || $lower === 'api') {
+        $or[] = 'status_api = 1';
+    }
+
+    return [
+        'clause' => '(' . implode(' OR ', $or) . ')',
+        'params' => $params,
+    ];
+}

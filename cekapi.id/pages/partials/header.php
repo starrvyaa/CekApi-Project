@@ -67,9 +67,10 @@ $historyUrl = base_url('pages/history.php');
       </div>
     </div>
 
-    <div class="profile">
-      <span class="avatar" aria-hidden="true"><?= h($ini) ?></span>
-      <div><b><?= h($adm['nama']) ?></b><small><?= h($adm['email']) ?></small></div>
-    </div>
+    <button type="button" class="profile" id="profileBtn" aria-label="Edit profil admin" aria-haspopup="dialog" aria-controls="profileModal" title="Edit Profil Admin">
+      <span class="avatar" id="profileAvatar" aria-hidden="true"><?= h($ini) ?></span>
+      <div><b id="profileName"><?= h($adm['nama']) ?></b><small id="profileEmail"><?= h($adm['email']) ?></small></div>
+      <span class="profile-edit-ico" aria-hidden="true"><?= icon('edit', 16) ?></span>
+    </button>
   </div>
 </header>

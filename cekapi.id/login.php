@@ -1,4 +1,3 @@
-
 <?php
 
 /**
@@ -130,10 +129,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
 
     <link rel="stylesheet"
-          href="<?= h(base_url('assets/css/global.css')) ?>">
+          href="<?= h(base_url('assets/css/global.css')) ?>?v=<?= @filemtime(__DIR__ . '/assets/css/global.css') ?: 1 ?>">
 
     <link rel="stylesheet"
-          href="<?= h(base_url('assets/css/login.css')) ?>">
+          href="<?= h(base_url('assets/css/login.css')) ?>?v=<?= @filemtime(__DIR__ . '/assets/css/login.css') ?: 1 ?>">
 
 </head>
 
@@ -224,11 +223,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     Forget password?
                 </a>
 
-                <p class="hint" id="hint">
-                    Akun khusus administrator CEKAPI.id.
-                    Hubungi administrator jika lupa password.
-                </p>
-
             </div>
 
             <button type="submit" class="btn-signin">
@@ -252,7 +246,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     </div>
 
-    <script src="<?= h(base_url('assets/js/login.js')) ?>"></script>
+    <!-- Modal Lupa Password -->
+    <div class="forgot-overlay" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle" hidden>
+        <div class="forgot-modal">
+            <button type="button" class="forgot-close" id="forgotClose" aria-label="Tutup modal">&times;</button>
+            <h2 class="forgot-title" id="forgotModalTitle">Admin kok lupa, lu siapa hayo??</h2>
+            <p class="forgot-subtitle">Tulis nama kamu di bawah untuk melihat akun admin:</p>
+
+            <form id="forgotCheckForm" novalidate>
+                <input
+                    type="text"
+                    id="forgotNameInput"
+                    class="forgot-input"
+                    placeholder="Tulis nama kamu..."
+                    autocomplete="off"
+                    required
+                >
+                <p class="forgot-err" id="forgotErr" hidden></p>
+                <button type="submit" class="forgot-submit">Cek Nama</button>
+            </form>
+
+            <div class="forgot-result" id="forgotResult" hidden>
+                <p class="forgot-result-greet" id="forgotGreet"></p>
+                <div class="forgot-cred">
+                    <div><span>Email</span><strong id="forgotEmailVal">timhebat@gmail.com</strong></div>
+                    <div><span>Password</span><strong id="forgotPassVal">password</strong></div>
+                </div>
+                <button type="button" class="forgot-autofill" id="forgotAutofill">Isi ke Form Login</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="<?= h(base_url('assets/js/login.js')) ?>?v=<?= @filemtime(__DIR__ . '/assets/js/login.js') ?: 1 ?>"></script>
 
 </body>
 </html>

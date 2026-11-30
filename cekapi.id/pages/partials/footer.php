@@ -5,6 +5,51 @@ $pageJs   = $pageJs ?? [];
 $jsVer    = static fn (string $rel): string => (string) (@filemtime(__DIR__ . '/../../assets/js/' . $rel) ?: 1);
 ?>
 </div><!-- /.shell -->
+<?php $admModal = current_admin(); ?>
+<!-- Modal Edit Profil Admin -->
+<div class="profile-overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+  <div class="profile-modal">
+    <button type="button" class="profile-close" id="profileCloseBtn" aria-label="Tutup modal">&times;</button>
+    <div class="profile-modal-head">
+      <span class="profile-modal-avatar" id="profileModalAvatar" aria-hidden="true"><?= h(mb_strtoupper(mb_substr($admModal['nama'], 0, 1))) ?></span>
+      <div>
+        <h3 class="profile-modal-title" id="profileModalTitle">Edit Profil Admin</h3>
+        <p class="profile-modal-sub">Perbarui nama, email, atau password akun admin.</p>
+      </div>
+    </div>
+    <form id="profileForm" novalidate>
+      <div class="pf-group">
+        <label for="pfName">Nama Admin</label>
+        <input type="text" id="pfName" name="name" value="<?= h($admModal['nama']) ?>" required maxlength="100" autocomplete="name">
+      </div>
+      <div class="pf-group">
+        <label for="pfEmail">Email</label>
+        <input type="email" id="pfEmail" name="email" value="<?= h($admModal['email']) ?>" required autocomplete="email">
+      </div>
+      <div class="pf-divider"><span>Ubah Password (Opsional)</span></div>
+      <div class="pf-group">
+        <label for="pfCurrentPass">Password Saat Ini</label>
+        <input type="password" id="pfCurrentPass" name="current_password" placeholder="Diisi jika ingin mengubah password" autocomplete="current-password">
+      </div>
+      <div class="pf-row2">
+        <div class="pf-group">
+          <label for="pfNewPass">Password Baru</label>
+          <input type="password" id="pfNewPass" name="new_password" placeholder="Min. 6 karakter" autocomplete="new-password">
+        </div>
+        <div class="pf-group">
+          <label for="pfConfirmPass">Konfirmasi Password</label>
+          <input type="password" id="pfConfirmPass" name="confirm_password" placeholder="Ulangi password baru" autocomplete="new-password">
+        </div>
+      </div>
+      <p class="pf-err" id="pfErr" hidden></p>
+      <div class="pf-actions">
+        <button type="button" class="btn-pf-cancel" id="profileCancelBtn">Batal</button>
+        <button type="submit" class="btn-pf-save" id="profileSaveBtn">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- Modal Konfirmasi Logout -->
 <div class="logout-overlay" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle" hidden>
   <div class="logout-modal">

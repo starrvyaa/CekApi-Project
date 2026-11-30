@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/csrf.php';
 require __DIR__ . '/includes/icons.php';
 
 $masuk = is_logged_in();
@@ -76,6 +77,14 @@ $galeri = [
     <input type="search" name="q" placeholder="PENCARIAN" aria-label="Cari riwayat">
     <button type="submit" aria-label="Cari"><?= icon('search', 22) ?></button>
   </form>
+  <?php if ($masuk): ?>
+    <form id="landingLogoutForm" class="nav-logout-form" method="post" action="<?= h(base_url('logout.php')) ?>">
+      <?= csrf_field() ?>
+      <button type="button" class="nav-logout-btn" id="landingLogoutBtn" aria-label="Logout" title="Logout">
+        <?= icon('logout', 22) ?>
+      </button>
+    </form>
+  <?php endif; ?>
 </header>
 
 <main>
@@ -174,14 +183,18 @@ $galeri = [
 <footer class="foot" id="kontak">
   <div class="foot-brand">
     <a class="logo" href="#beranda"><img src="<?= h(base_url('assets/img/maskotLogo.png')) ?>" alt=""><span>cekapi.id</span></a>
+    <div class="foot-partners">
+      <img src="<?= h(base_url('assets/img/footer-logos.png?v=' . (@filemtime(__DIR__ . '/assets/img/footer-logos.png') ?: time()))) ?>" alt="Politeknik Negeri Jember, BLU Speed, Jurusan Teknologi Informasi, Teknologi Rekayasa Komputer">
+    </div>
     <p>Integrasi web dan IoT untuk <em>deteksi dini</em> kebocoran gas dan kebakaran dapur.</p>
   </div>
   <div>
     <h3>Kontak Darurat</h3>
     <ul>
-      <li><a href="mailto:support@cekapi.id">support@cekapi.id</a></li>
-      <li><a href="tel:113">Hotline: 113 / 112</a></li>
-      <li><a href="#tim">Lab IoT / Kampus</a></li>
+      <li><a href="mailto:timhebat@gmail.com">timhebat@gmail.com</a></li>
+      <li><a href="tel:+6285706687286">+62 857-0668-7286 (Aya)</a></li>
+      <li><a href="#tim">Gedung Jurusan Teknologi Informasi</a></li>
+      <li><a href="#tim">Politeknik Negeri Jember</a></li>
     </ul>
   </div>
   <div>
@@ -194,10 +207,27 @@ $galeri = [
     </ul>
   </div>
   <div class="foot-bottom">
-    <span>© <?= date('Y') ?> CEKAPI Team. All rights reserved.</span>
-    <span><a href="#">Kebijakan Privasi</a> &nbsp;|&nbsp; <a href="#">Syarat</a></span>
+    <span>© <?= date('Y') ?> Team Hebat. All rights reserved.</span>
+    <span><a href="#">Hasil Evaluasi Bahaya Api Terpadu</a> &nbsp;|&nbsp; <a href="#">Syarat</a></span>
   </div>
 </footer>
+
+<?php if ($masuk): ?>
+<!-- Modal Konfirmasi Logout -->
+<div class="logout-overlay" id="landingLogoutModal" role="dialog" aria-modal="true" aria-labelledby="landingLogoutTitle" hidden>
+  <div class="logout-modal">
+    <div class="logout-modal-icon">
+      <?= icon('logout', 32) ?>
+    </div>
+    <h3 class="logout-modal-title" id="landingLogoutTitle">Keluar dari Akun?</h3>
+    <p class="logout-modal-text">Apakah Anda yakin ingin logout dari sistem CekApi.id?</p>
+    <div class="logout-modal-actions">
+      <button type="button" class="btn-logout-cancel" id="landingLogoutCancel">Batal</button>
+      <button type="button" class="btn-logout-confirm" id="landingLogoutConfirm">Ya, Logout</button>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
 
 <script src="<?= h(base_url('assets/js/landing.js')) ?>?v=<?= @filemtime(__DIR__ . '/assets/js/landing.js') ?: time() ?>"></script>
 </body>

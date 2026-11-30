@@ -74,7 +74,7 @@ if ($conn->query($sql_insert) === TRUE) {
     $sql_update = "UPDATE `alat` SET `terakhir_terhubung` = NOW() WHERE `id_alat` = '$id_alat'";
     $conn->query($sql_update);
 
-    $sql_cleanup = "DELETE FROM `data_sensor` WHERE `waktu_rekam` < (NOW() - INTERVAL 2 HOUR)";
+    $sql_cleanup = "DELETE FROM `data_sensor` WHERE `waktu_rekam` < (NOW() - INTERVAL 7 DAY)";
     $conn->query($sql_cleanup);
 
     // ==========================================================

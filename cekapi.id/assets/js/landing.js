@@ -67,4 +67,35 @@
   const step = () => (cards.find(c => !c.hidden) || { offsetWidth: 220 }).offsetWidth + 22;
   document.getElementById('prev').addEventListener('click', () => track.scrollBy({ left: -step() }));
   document.getElementById('next').addEventListener('click', () => track.scrollBy({ left: step() }));
+
+  // ---- Modal Konfirmasi Logout ----
+  const logoutBtn     = document.getElementById('landingLogoutBtn');
+  const logoutForm    = document.getElementById('landingLogoutForm');
+  const logoutModal   = document.getElementById('landingLogoutModal');
+  const logoutCancel  = document.getElementById('landingLogoutCancel');
+  const logoutConfirm = document.getElementById('landingLogoutConfirm');
+
+  function openLogoutModal() {
+    if (!logoutModal) return;
+    logoutModal.hidden = false;
+    logoutModal.classList.add('show');
+  }
+
+  function closeLogoutModal() {
+    if (!logoutModal) return;
+    logoutModal.classList.remove('show');
+    logoutModal.hidden = true;
+  }
+
+  logoutBtn && logoutBtn.addEventListener('click', openLogoutModal);
+  logoutCancel && logoutCancel.addEventListener('click', closeLogoutModal);
+  logoutConfirm && logoutConfirm.addEventListener('click', () => {
+    if (logoutForm) logoutForm.submit();
+  });
+  logoutModal && logoutModal.addEventListener('click', (e) => {
+    if (e.target === logoutModal) closeLogoutModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLogoutModal();
+  });
 })();

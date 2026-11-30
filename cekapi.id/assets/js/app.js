@@ -589,6 +589,134 @@
     }
   });
 
+  // ---- Modal Edit Profil Admin ----
+  const profileBtn         = document.getElementById('profileBtn');
+  const profileAvatar      = document.getElementById('profileAvatar');
+  const profileName        = document.getElementById('profileName');
+  const profileEmail       = document.getElementById('profileEmail');
+  const profileModal       = document.getElementById('profileModal');
+  const profileModalAvatar = document.getElementById('profileModalAvatar');
+  const profileCloseBtn    = document.getElementById('profileCloseBtn');
+  const profileCancelBtn   = document.getElementById('profileCancelBtn');
+  const profileForm        = document.getElementById('profileForm');
+  const pfName             = document.getElementById('pfName');
+  const pfEmail            = document.getElementById('pfEmail');
+  const pfCurrentPass      = document.getElementById('pfCurrentPass');
+  const pfNewPass          = document.getElementById('pfNewPass');
+  const pfConfirmPass      = document.getElementById('pfConfirmPass');
+  const pfErr              = document.getElementById('pfErr');
+  const profileSaveBtn     = document.getElementById('profileSaveBtn');
+
+  function openProfileModal() {
+    if (!profileModal) return;
+    setNav(false);
+    setSearchOpen(false);
+    setNotifOpen(false);
+    hideFloatingToast();
+
+    if (pfName && profileName) pfName.value = profileName.textContent.trim();
+    if (pfEmail && profileEmail) pfEmail.value = profileEmail.textContent.trim();
+    if (profileModalAvatar && profileAvatar) {
+      profileModalAvatar.textContent = profileAvatar.textContent.trim();
+    }
+    if (pfCurrentPass) pfCurrentPass.value = '';
+    if (pfNewPass) pfNewPass.value = '';
+    if (pfConfirmPass) pfConfirmPass.value = '';
+    if (pfErr) {
+      pfErr.textContent = '';
+      pfErr.hidden = true;
+    }
+
+    profileModal.hidden = false;
+    profileModal.classList.add('show');
+    setTimeout(() => pfName && pfName.focus(), 20);
+  }
+
+  function closeProfileModal() {
+    if (!profileModal) return;
+    profileModal.classList.remove('show');
+    profileModal.hidden = true;
+  }
+
+  profileBtn && profileBtn.addEventListener('click', openProfileModal);
+  profileCloseBtn && profileCloseBtn.addEventListener('click', closeProfileModal);
+  profileCancelBtn && profileCancelBtn.addEventListener('click', closeProfileModal);
+
+  profileModal && profileModal.addEventListener('click', (e) => {
+    if (e.target === profileModal) closeProfileModal();
+  });
+
+  profileForm && profileForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!pfErr || !profileSaveBtn) return;
+
+    const name            = (pfName ? pfName.value : '').trim();
+    const email           = (pfEmail ? pfEmail.value : '').trim();
+    const currentPassword = pfCurrentPass ? pfCurrentPass.value : '';
+    const newPassword     = pfNewPass ? pfNewPass.value : '';
+    const confirmPassword = pfConfirmPass ? pfConfirmPass.value : '';
+
+    pfErr.textContent = '';
+    pfErr.hidden = true;
+
+    if (name.length < 2) {
+      pfErr.textContent = 'Nama minimal 2 karakter.';
+      pfErr.hidden = false;
+      pfName && pfName.focus();
+      return;
+    }
+    if (!email) {
+      pfErr.textContent = 'Email wajib diisi.';
+      pfErr.hidden = false;
+      pfEmail && pfEmail.focus();
+      return;
+    }
+    if (newPassword || confirmPassword) {
+      if (!currentPassword) {
+        pfErr.textContent = 'Masukkan password saat ini untuk mengganti password.';
+        pfErr.hidden = false;
+        pfCurrentPass && pfCurrentPass.focus();
+        return;
+      }
+      if (newPassword.length < 6) {
+        pfErr.textContent = 'Password baru minimal 6 karakter.';
+        pfErr.hidden = false;
+        pfNewPass && pfNewPass.focus();
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        pfErr.textContent = 'Konfirmasi password baru tidak cocok.';
+        pfErr.hidden = false;
+        pfConfirmPass && pfConfirmPass.focus();
+        return;
+      }
+    }
+
+    profileSaveBtn.disabled = true;
+    try {
+      const data = await C.postJSON('profile.php', {
+        name,
+        email,
+        current_password: currentPassword,
+        new_password: newPassword,
+        confirm_password: confirmPassword
+      });
+      if (data.admin) {
+        if (profileName) profileName.textContent = data.admin.nama;
+        if (profileEmail) profileEmail.textContent = data.admin.email;
+        if (profileAvatar) profileAvatar.textContent = data.admin.initial;
+        if (profileModalAvatar) profileModalAvatar.textContent = data.admin.initial;
+      }
+      closeProfileModal();
+      C.toast('Profil admin berhasil diperbarui.');
+    } catch (err) {
+      pfErr.textContent = err.message || 'Gagal memperbarui profil.';
+      pfErr.hidden = false;
+    } finally {
+      profileSaveBtn.disabled = false;
+    }
+  });
+
   // ---- Modal Konfirmasi Logout ----
   const logoutModal = document.getElementById('logoutModal');
   const logoutForm  = document.getElementById('logoutForm');
@@ -598,6 +726,7 @@
     setNav(false);
     setSearchOpen(false);
     setNotifOpen(false);
+    closeProfileModal();
     hideFloatingToast();
     logoutModal.hidden = false;
     logoutModal.classList.add('show');
@@ -622,6 +751,7 @@
       setNav(false);
       setSearchOpen(false);
       setNotifOpen(false);
+      closeProfileModal();
       hideFloatingToast();
       window.closeLogoutModal();
     }
